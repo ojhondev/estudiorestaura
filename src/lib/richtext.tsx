@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
  *   ## Título de seção        ### Subtítulo / pergunta
  *   - item de lista (várias linhas seguidas)    1. item numerado
  *   > citação ou destaque
+ *   ![legenda](https://…)   imagem; duas linhas de imagem seguidas viram um par lado a lado (antes e depois)
  *   Parágrafo comum, com **negrito**, *itálico* e [texto do link](/rota ou https://…)
  * Quem edita no admin só precisa seguir isso; qualquer outra coisa vira parágrafo.
  */
@@ -14,6 +15,7 @@ export type Block =
   | { t: "h3"; text: string; id: string }
   | { t: "ul" | "ol"; items: string[] }
   | { t: "quote"; text: string }
+  | { t: "img"; images: { src: string; alt: string }[] }
   | { t: "p"; text: string };
 
 export const slugify = (s: string) =>
@@ -24,6 +26,9 @@ export const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 70);
+
+/** Linha de imagem: ![legenda](https://… ou /caminho) */
+const IMG = /^!\[([^\]]*)\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)$/;
 
 export function parseBlocks(paras: string[]): Block[] {
   const seen = new Map<string, number>();
@@ -38,6 +43,9 @@ export function parseBlocks(paras: string[]): Block[] {
     if (p.startsWith("### ")) return { t: "h3", text: p.slice(4).trim(), id: uid(p.slice(4)) };
     if (p.startsWith("## ")) return { t: "h2", text: p.slice(3).trim(), id: uid(p.slice(3)) };
     const lines = p.split("\n").map((l) => l.trim());
+    if (lines.every((l) => IMG.test(l))) {
+      return { t: "img", images: lines.map((l) => { const m = l.match(IMG)!; return { alt: m[1], src: m[2] }; }) };
+    }
     if (lines.every((l) => /^[-•*]\s+/.test(l))) return { t: "ul", items: lines.map((l) => l.replace(/^[-•*]\s+/, "")) };
     if (lines.every((l) => /^\d+[.)]\s+/.test(l))) return { t: "ol", items: lines.map((l) => l.replace(/^\d+[.)]\s+/, "")) };
     if (p.startsWith("> ")) return { t: "quote", text: lines.map((l) => l.replace(/^>\s?/, "")).join(" ") };
@@ -121,6 +129,23 @@ export function RichBody({ blocks }: { blocks: Block[] }) {
                 {inline(b.text)}
               </blockquote>
             );
+          case "img":
+            // uma imagem com legenda, ou um par lado a lado (antes e depois)
+            return (
+              <figure key={i} className={b.images.length > 1 ? "my-10 grid grid-cols-2 gap-3" : "my-10"}>
+                {b.images.map((im, k) => (
+                  <div key={k}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={im.src} alt={im.alt} loading="lazy" decoding="async" className="w-full rounded-sm bg-mist object-cover" />
+                    {im.alt && (
+                      <figcaption className={b.images.length > 1 ? "mt-2 text-[12px] uppercase tracking-[0.16em] text-pewter" : "mt-2.5 text-[13px] leading-snug text-pewter"}>
+                        {im.alt}
+                      </figcaption>
+                    )}
+                  </div>
+                ))}
+              </figure>
+            );
           default:
             return <p key={i}>{inline(b.text)}</p>;
         }
@@ -157,6 +182,7 @@ export const plain = (s: string) => s.replace(/\*\*|\*/g, "").replace(/\[([^\]]+
 
 export function wordCount(blocks: Block[]) {
   return blocks.reduce((n, b) => {
+    if (b.t === "img") return n;
     const txt = b.t === "ul" || b.t === "ol" ? b.items.join(" ") : (b as { text: string }).text;
     return n + txt.split(/\s+/).filter(Boolean).length;
   }, 0);
