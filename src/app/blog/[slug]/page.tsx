@@ -7,6 +7,7 @@ import { getPost, getPosts } from "@/lib/cms";
 import { isAuthed } from "@/lib/auth";
 import { WHATSAPP } from "@/lib/content";
 import { creditFor } from "@/lib/blog-credits";
+import { ShareLinks } from "@/components/ShareLinks";
 import { faqOf, parseBlocks, plain, RichBody, tocOf, wordCount } from "@/lib/richtext";
 
 export const dynamic = "force-dynamic";
@@ -107,7 +108,8 @@ export default async function PostPage({
   ];
 
   const credit = creditFor(post.coverUrl);
-  const waShare = `https://wa.me/?text=${encodeURIComponent(`${post.title} — ${url}`)}`;
+  // link curto para compartilhar (cabe no story e em mensagens)
+  const shareUrl = post.id ? `${SITE}/b/${post.id}` : url;
 
   return (
     <article>
@@ -141,6 +143,7 @@ export default async function PostPage({
         </h1>
         <p className="lora mt-6 max-w-[48rem] text-[clamp(1.1rem,1.8vw,1.35rem)] leading-[1.55] text-pewter">{post.excerpt}</p>
         <p className="mt-6 text-[13px] text-smoke">Por equipe técnica do Estúdio Restaura — arquitetura, conservação e restauro de patrimônio histórico.</p>
+        <ShareLinks url={shareUrl} title={post.title} className="mt-5" />
       </header>
 
       <div className="shell mx-auto mt-10 grid max-w-[68rem] gap-12 pb-[clamp(3rem,7vw,5rem)] lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-14">
@@ -201,11 +204,9 @@ export default async function PostPage({
                 </ol>
               </nav>
             )}
-            <div className="space-y-3 text-[13px]">
+            <div>
               <p className="label">Compartilhar</p>
-              <a href={waShare} target="_blank" rel="noreferrer" className="text-arrow">
-                WhatsApp <Arrow />
-              </a>
+              <ShareLinks url={shareUrl} title={post.title} className="mt-4" />
             </div>
           </div>
         </aside>

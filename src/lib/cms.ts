@@ -48,6 +48,8 @@ export type Project = {
 };
 
 export type Post = {
+  /** id no banco — base do link curto /b/<id> */
+  id?: number;
   slug: string;
   title: string;
   excerpt: string;
@@ -194,6 +196,7 @@ export async function getPosts(): Promise<Post[]> {
       .orderBy(desc(schema.posts.publishedAt));
     if (!rows.length) return seedPosts;
     return rows.map((r) => ({
+      id: r.id,
       slug: r.slug,
       title: r.title,
       excerpt: r.excerpt,
@@ -216,6 +219,7 @@ export async function getPost(slug: string, opts: { drafts?: boolean } = {}) {
     const [r] = await db.select().from(schema.posts).where(eq(schema.posts.slug, slug)).limit(1);
     if (!r) return null;
     return {
+      id: r.id,
       slug: r.slug,
       title: r.title,
       excerpt: r.excerpt,

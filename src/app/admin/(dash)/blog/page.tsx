@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { allPosts } from "../../data";
+import { CopyLink } from "@/components/ShareLinks";
 
 export default async function BlogAdmin() {
   const rows = await allPosts();
@@ -23,11 +24,8 @@ export default async function BlogAdmin() {
           </p>
         )}
         {rows.map((p) => (
-          <Link
-            key={p.id}
-            href={`/admin/blog/${p.id}`}
-            className="flex items-center gap-4 px-4 py-3 hover:bg-mist/50"
-          >
+          <div key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 hover:bg-mist/50">
+          <Link href={`/admin/blog/${p.id}`} className="flex min-w-0 flex-1 items-center gap-4">
             <span className="flex-1 text-[14px] font-medium">{p.title}</span>
             <span className="hidden text-[12px] text-smoke sm:block">{p.tag}</span>
             <span
@@ -38,6 +36,14 @@ export default async function BlogAdmin() {
               {p.published ? "publicado" : "rascunho"}
             </span>
           </Link>
+          {p.published && (
+            <CopyLink
+              url={`https://estudiorestaura.com.br/b/${p.id}`}
+              label="Copiar link curto"
+              className="rounded-[80px] border border-mist px-3 py-1 text-[12px] hover:border-smoke"
+            />
+          )}
+          </div>
         ))}
       </div>
     </div>
