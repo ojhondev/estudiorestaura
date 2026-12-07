@@ -92,6 +92,10 @@ export default async function ProjetoPage({
     ...(project.credit ? { copyrightHolder: { "@id": `${SITE_URL}/#organization` }, creditText: project.credit } : {}),
   };
 
+  // seções só de texto viram uma grade de cartões; as com imagens mantêm o bloco com galeria
+  const textSections = project.sections.filter((s) => s.images.length === 0 && s.body.some((b) => b.trim()));
+  const imageSections = project.sections.filter((s) => s.images.length > 0);
+
   return (
     <article>
       <JsonLd
@@ -222,11 +226,34 @@ export default async function ProjetoPage({
         </div>
       </div>
 
-      {project.sections.map((s, i) => (
+      {textSections.length > 0 && (
+        <section className="border-t border-mist">
+          <div className="shell py-[clamp(3rem,7vw,5rem)]">
+            <p data-reveal="fade" className="label">O que o projeto contemplou</p>
+            <div className={`mt-8 grid gap-x-10 gap-y-12 md:grid-cols-2 ${textSections.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+              {textSections.map((s, i) => (
+                <article key={i} data-reveal className="border-t border-ink/15 pt-6">
+                  <span className="text-[13px] tabular-nums text-ember">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="h mt-3 text-[clamp(1.35rem,2.2vw,1.7rem)] leading-tight">{s.title}</h2>
+                  <div className="mt-4 space-y-4 text-[15px] leading-[1.7] text-pewter">
+                    {s.body
+                      .filter((b) => b.trim())
+                      .map((para, k) => (
+                        <p key={k}>{para}</p>
+                      ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {imageSections.map((s, i) => (
         <section key={i} className="border-t border-mist">
           <div className="shell mx-auto max-w-[68rem] pt-[clamp(2.5rem,6vw,4rem)]">
             <p data-reveal="fade" className="label">
-              {String(i + 1).padStart(2, "0")}
+              {String(textSections.length + i + 1).padStart(2, "0")}
             </p>
             <h2 data-reveal className="h mt-3 text-[clamp(1.6rem,3.4vw,2.5rem)]">
               {s.title}
