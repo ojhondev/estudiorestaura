@@ -188,58 +188,28 @@ const projetos: P[] = [
       "O Estúdio Restaura desenvolveu os projetos de decoração interna, iluminação e conservação e restauro dos vitrais da Igreja Matriz da Paróquia São José Operário, em Itajubá/MG. O trabalho reuniu estudos técnicos e estéticos, análise das características arquitetônicas existentes, desenvolvimento de composições ornamentais, soluções luminotécnicas e diretrizes de conservação e restauro dos elementos integrados. Concebidos de forma complementar, os projetos buscam valorizar a identidade arquitetônica e artística da edificação, respeitando suas particularidades e reforçando a atmosfera de espiritualidade inerente ao espaço sacro.",
     ],
     team: [D, PA, L],
-    gallery: [],
+    gallery: ["foto"],
     sections: [
       {
         title: "Projeto de Iluminação",
         body: [
           "O Projeto Luminotécnico foi desenvolvido a partir da análise técnica da iluminação natural e artificial existente, considerando os aspectos funcionais, estéticos e litúrgicos da edificação. A proposta contempla a modernização do sistema de iluminação, a redistribuição dos pontos de luz e a indicação de luminárias, temperaturas de cor e efeitos luminosos. Através da combinação entre iluminação difusa e de destaque, o projeto busca evidenciar os elementos arquitetônicos, ornamentais e sacros, proporcionando conforto visual e valorizando as particularidades do ambiente religioso.",
         ],
-        images: [
-          ["lum-01.jpg", "Simulação da iluminação vista da nave para o Presbitério."],
-          ["lum-02.jpg", "Simulação da iluminação vista do Presbitério para a nave."],
-          ["lum-03.jpg", "Planta de forro e iluminação."],
-          ["lum-04.jpg", "Vista isométrica da nave lateral."],
-          ["lum-05.jpg", "Vista isométrica da capela lateral."],
-        ],
+        images: [],
       },
       {
         title: "Projeto de Restauro dos Vitrais",
         body: [
           "O Projeto de Conservação e Restauro dos Vitrais contemplou a análise do estado de conservação, a identificação de intervenções anteriores inadequadas, a classificação das tipologias e o detalhamento gráfico das composições geométricas e cromáticas originais. Foram estabelecidos procedimentos específicos para a higienização, recuperação e reconstituição das peças de vidro, bem como para o tratamento das esquadrias metálicas e de madeira, complementados por diretrizes de conservação preventiva. A proposta visa recuperar a integridade material e estética do conjunto, preservando suas características originais e sua relação com a iluminação natural e a arquitetura do templo.",
         ],
-        images: [
-          ["vit-01.jpg", "Tipologia 1"],
-          ["vit-02.jpg", "Tipologias 2 e 3"],
-          ["vit-03.jpg", "Tipologia 4"],
-          ["vit-04.jpg", "Tipologia 5"],
-        ],
+        images: [],
       },
       {
         title: "Projeto de Decoração",
         body: [
           "O Projeto de Decoração contemplou a integralidade dos ambientes internos da Igreja Matriz, abrangendo paredes, colunas e tetos. O trabalho envolveu o desenvolvimento de composições ornamentais, a definição cromática das superfícies e a elaboração de estamparias e motivos artísticos em consonância com a linguagem arquitetônica da edificação. A proposta busca estabelecer uma unidade estética entre os ambientes, valorizando a volumetria, os elementos arquitetônicos e a simbologia do espaço litúrgico.",
         ],
-        images: [
-          ["dec-01.jpg", "Fundo do altar-mor."],
-          ["dec-02.jpg", "Paredes do presbitério."],
-          ["dec-03.jpg", "Teto do presbitério."],
-          ["dec-04.jpg", "Parede frontal do presbitério."],
-          ["dec-05.jpg", "Teto da nave central."],
-          ["dec-06.jpg", "Parede da nave lateral."],
-          ["dec-07.jpg", "Capela lateral."],
-          ["dec-08.jpg", "Teto da nave lateral."],
-          ["dec-09.jpg", "Paredes do coro e nártex."],
-          ["dec-10.jpg", "Teto do nártex."],
-        ],
-      },
-      {
-        title: "Situação existente",
-        images: [
-          ["hoje-01.jpg", ""],
-          ["hoje-02.jpg", ""],
-          ["hoje-03.jpg", ""],
-        ],
+        images: [],
       },
     ],
   },
