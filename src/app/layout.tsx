@@ -9,6 +9,7 @@ import { CookieBar } from "@/components/CookieBar";
 import { AdminGate } from "@/components/AdminGate";
 import { QuotePopup } from "@/components/QuotePopup";
 import { BackToTop } from "@/components/BackToTop";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { ImageGuard } from "@/components/ImageGuard";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { JsonLd } from "@/components/JsonLd";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CookieBar />
           <QuotePopup />
           <BackToTop />
+          <WhatsAppFloat />
           <ImageGuard />
         </AdminGate>
         <Reveal />

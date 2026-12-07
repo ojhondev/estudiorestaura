@@ -346,8 +346,8 @@ export const INSTAGRAM = {
 
 /** WhatsApp do estúdio (botão "Fale conosco", contato e rodapé). */
 export const WHATSAPP = {
-  digits: "5511963500918",
-  display: "+55 11 96350-0918",
+  digits: "551151044298",
+  display: "+55 11 5104-4298",
   message: "Olá! Vim pelo site do Estúdio Restaura e gostaria de conversar.",
-  href: `https://wa.me/5511963500918?text=${encodeURIComponent("Olá! Vim pelo site do Estúdio Restaura e gostaria de conversar.")}`,
+  href: `https://wa.me/551151044298?text=${encodeURIComponent("Olá! Vim pelo site do Estúdio Restaura e gostaria de conversar.")}`,
 };

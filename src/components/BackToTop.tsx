@@ -29,7 +29,7 @@ export function BackToTop() {
         transform: show ? "translateY(0)" : "translateY(12px)",
         pointerEvents: show ? "auto" : "none",
       }}
-      className="fixed bottom-[clamp(1rem,4vw,1.75rem)] right-[clamp(1rem,4vw,2rem)] z-40 flex h-11 w-11 items-center justify-center rounded-full border border-mist bg-paper text-ink shadow-[0_12px_36px_-12px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-ember hover:text-ember"
+      className="fixed bottom-[calc(var(--cookie-h,0px)+clamp(1rem,4vw,1.75rem)+4.5rem)] right-[calc(clamp(1rem,4vw,2rem)+6px)] z-40 flex h-11 w-11 items-center justify-center rounded-full border border-mist bg-paper text-ink shadow-[0_12px_36px_-12px_rgba(0,0,0,0.3)] transition-all duration-300 hover:border-ember hover:text-ember"
     >
       <svg
         width="15"

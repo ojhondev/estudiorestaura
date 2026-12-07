@@ -1,12 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 const KEY = "er:cookies-ok";
 
 export function CookieBar() {
   const [show, setShow] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  // publica a altura da barra para os botões flutuantes (WhatsApp, voltar ao topo) subirem acima dela
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = ref.current;
+    if (!show || !el) {
+      root.style.setProperty("--cookie-h", "0px");
+      return;
+    }
+    const ro = new ResizeObserver(() => root.style.setProperty("--cookie-h", el.offsetHeight + "px"));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.setProperty("--cookie-h", "0px");
+    };
+  }, [show]);
 
   useEffect(() => {
     try {
@@ -28,7 +45,7 @@ export function CookieBar() {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[70] border-t border-mist bg-paper/97 text-ink backdrop-blur-md">
+    <div ref={ref} className="fixed inset-x-0 bottom-0 z-[70] border-t border-mist bg-paper/97 text-ink backdrop-blur-md">
       <div className="shell flex flex-col gap-3 py-4 text-[13px] leading-relaxed sm:flex-row sm:items-center sm:justify-between sm:gap-8">
         <p className="text-pewter">
           Usamos cookies para entender como o site é usado e melhorar sua

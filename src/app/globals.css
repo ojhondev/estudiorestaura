@@ -393,3 +393,10 @@ html.er-shield canvas {
     font-size: 14px;
   }
 }
+
+/* Botão flutuante de WhatsApp */
+@keyframes zap-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+.zap { animation: zap-in 0.5s 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.zap-card { transform-origin: bottom right; animation: zap-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.zap-label { animation: zap-in 0.4s 0.2s both; }
+@media (prefers-reduced-motion: reduce) { .zap, .zap-card, .zap-label { animation: none; } }
