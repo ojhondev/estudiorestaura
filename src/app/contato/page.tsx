@@ -28,6 +28,7 @@ export default async function ContatoPage() {
         intro="Conte sobre o edifício, o acervo ou o projeto. Respondemos em até dois dias úteis."
         imageLabel="Espaço para imagem — recepção do estúdio"
         imageUrl={sections["pagehero.contato"] || undefined}
+        position="50% 14%"
       />
 
       <div className="shell grid gap-14 py-[clamp(4rem,9vw,6rem)] md:grid-cols-[1.2fr_0.8fr]">

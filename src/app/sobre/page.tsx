@@ -57,6 +57,7 @@ export default async function SobrePage() {
         title="Sobre o Estúdio"
         imageLabel="Espaço para imagem — equipe / atelier"
         imageUrl={sections["pagehero.sobre"] || undefined}
+        position="50% 12%"
       />
 
       <section className="shell grid gap-10 py-[clamp(4rem,9vw,6rem)] md:grid-cols-[0.9fr_1.1fr] md:gap-16">
